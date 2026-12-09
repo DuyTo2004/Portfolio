@@ -7,7 +7,7 @@ export function Particles() {
     const ctx = canvas.getContext('2d')
     if (!ctx) return
     const motion = matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse), (hover: none)')
-    let dots: {x:number, y:number, drift:number, vx:number, vy:number}[] = []
+    let dots: {x:number, y:number, drift:number, radius:number, vx:number, vy:number}[] = []
     let frame = 0, previous = 0
     let pointer: {x:number,y:number} | null = null
     function size() {
@@ -15,14 +15,14 @@ export function Particles() {
       canvas.width = innerWidth * ratio
       canvas.height = innerHeight * ratio
       ctx!.setTransform(ratio, 0, 0, ratio, 0, 0)
-      dots = Array.from({length: Math.min(85, Math.ceil(innerWidth * innerHeight / 14000))}, () =>
-        ({x: Math.random()*innerWidth, y: Math.random()*innerHeight, drift: Math.random()*0.15+0.1, vx:0, vy:0}))
+      dots = Array.from({length: Math.min(150, Math.ceil(innerWidth * innerHeight / 9600))}, () =>
+        ({x: Math.random()*innerWidth, y: Math.random()*innerHeight, radius: 1.5 + Math.random() + Math.random(), drift: Math.random()*0.15+0.1, vx:0, vy:0}))
     }
     function draw(time: number) {
       const dt = Math.min(2, (time - previous)/16.67)
       previous = time
       ctx!.clearRect(0,0,innerWidth,innerHeight)
-      ctx!.fillStyle = 'rgba(255,255,255,.24)'
+      ctx!.fillStyle = 'rgba(255,255,255,.68)'
       for (const dot of dots) {
         if (pointer) {
           const dx = dot.x-pointer.x, dy = dot.y-pointer.y
@@ -38,18 +38,18 @@ export function Particles() {
         dot.x = (dot.x + (dot.vx+dot.drift)*dt + innerWidth)%innerWidth
         dot.y = (dot.y + (dot.vy-dot.drift/2)*dt + innerHeight)%innerHeight
         ctx!.beginPath()
-        ctx!.arc(dot.x,dot.y,1,0,Math.PI*2)
+        ctx!.arc(dot.x,dot.y,dot.radius,0,Math.PI*2)
         ctx!.fill()
       }
-      frame = requestAnimationFrame(draw)
+      if (!motion.matches) frame = requestAnimationFrame(draw)
     }
     function restart() {
       cancelAnimationFrame(frame)
       pointer = null
       size()
-      if (!motion.matches && !document.hidden) {
+      if (!document.hidden) {
         previous = performance.now()
-        frame = requestAnimationFrame(draw)
+        draw(previous)
       }
     }
     function move(e: PointerEvent) { pointer = e.pointerType === 'mouse' ? {x:e.clientX,y:e.clientY} : null }
