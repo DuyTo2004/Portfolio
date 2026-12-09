@@ -15,7 +15,7 @@ export function Particles() {
       canvas.width = innerWidth * ratio
       canvas.height = innerHeight * ratio
       ctx!.setTransform(ratio, 0, 0, ratio, 0, 0)
-      dots = Array.from({length: Math.min(300, Math.ceil(innerWidth * innerHeight / 4800))}, () =>
+      dots = Array.from({length: Math.min(600, Math.ceil(innerWidth * innerHeight / 2400))}, () =>
         ({x: Math.random()*innerWidth, y: Math.random()*innerHeight, radius: 1.5 + Math.random() + Math.random(), drift: Math.random()*0.15+0.1, vx:0, vy:0}))
     }
     function draw(time: number) {
