@@ -54,9 +54,24 @@ export function Particles() {
     }
     function move(e: PointerEvent) { pointer = e.pointerType === 'mouse' ? {x:e.clientX,y:e.clientY} : null }
     function leave() { pointer = null }
+    function tapZone(event: PointerEvent) {
+      if (event.pointerType !== 'touch' || !(event.target instanceof Element)) return
+      if (!event.target.closest('#test-zone') || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+      for (const dot of dots) {
+        const dx = dot.x - event.clientX, dy = dot.y - event.clientY
+        const distance = Math.hypot(dx, dy)
+        if (distance > 0 && distance < 95) {
+          const offset = 30 * (1 - distance / 95) / distance
+          dot.x += dx * offset
+          dot.y += dy * offset
+        }
+      }
+      if (motion.matches) draw(previous)
+    }
     restart()
     window.addEventListener('resize', restart)
     window.addEventListener('pointermove', move)
+    window.addEventListener('pointerup', tapZone)
     document.addEventListener('pointerleave', leave)
     document.addEventListener('visibilitychange', restart)
     motion.addEventListener('change', restart)
@@ -64,6 +79,7 @@ export function Particles() {
       cancelAnimationFrame(frame)
       window.removeEventListener('resize', restart)
       window.removeEventListener('pointermove', move)
+      window.removeEventListener('pointerup', tapZone)
       document.removeEventListener('pointerleave', leave)
       document.removeEventListener('visibilitychange', restart)
       motion.removeEventListener('change', restart)

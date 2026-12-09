@@ -5,7 +5,7 @@ import { Particles } from './Particles'
 import './style.css'
 
 const linkedin = 'https://www.linkedin.com/in/t%C3%B4-kh%C3%A1nh-duy-2810b1362/'
-const email = 'tokhanhduyschool@gmail.com'
+const email = 'duykevintokhanh@gmail.com'
 function Arrow() {
   return <span className="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M2 9h11V4l10 8-10 8v-5H2z"/></svg></span>
 }
@@ -68,7 +68,12 @@ function Home() {
     <FeaturedGame p={city}/></section>
     <section id="projects"><div className="section-heading"><h2>Game Project</h2><span>Unity</span></div><div className="grid">{projects.slice(0,2).map(p=><Card key={p.slug} p={p}/>)}</div>
     <div className="section-heading second"><h2 id="research">3D &amp; Research</h2></div><div className="grid other">{projects.slice(2).map(p=><Card key={p.slug} p={p}/>)}</div></section>
-    <div className="end-grid"><section id="about"><h2>About me</h2><p>My background is in game design at RMIT University Vietnam. I like working on the rules behind a game, from how a building finds its plot to how an army decides to retreat.</p></section><section id="contact"><h2>Contact</h2><a href={'mailto:'+email}>Email me at {email} <Arrow/></a><a href={linkedin}>My LinkedIn profile <Arrow/></a><a href="https://blueskyvl123.itch.io/">My games on itch.io <Arrow/></a></section></div>
+<div className="end-grid"><section id="about"><h2>About me</h2><p>My background is in game design at RMIT University Vietnam. I like working on the rules behind a game, from how a building finds its plot to how an army decides to retreat.</p></section><section id="contact"><h2>Contact</h2><p>Email me at {email}</p><a href={linkedin}>My LinkedIn profile <Arrow/></a><a href="https://blueskyvl123.itch.io/">My games on itch.io <Arrow/></a></section></div>
+    <div className="test-zone-entry"><a href="#test-zone"><Arrow/>Test Zone</a></div>
+    <section id="test-zone" aria-labelledby="thank-you" tabIndex={-1}>
+      <div><h2 id="thank-you">Thank you for reading my portfolio</h2>
+      <p><u>You can interact with the stars here</u></p></div>
+    </section>
   </>
 }
 function Detail({p}: {p:Project}) {
