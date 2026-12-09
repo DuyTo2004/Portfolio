@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { projects, type Project } from './projects'
 import { Particles } from './Particles'
@@ -63,16 +63,28 @@ function FeaturedGame({p}: {p:Project}) {
 }
 function Home() {
   const city = projects[0]
+  const [zoneUnlocked, setZoneUnlocked] = useState(false)
+  const zone = useRef<HTMLElement>(null)
+  function focusZone() {
+    zone.current?.focus({preventScroll: true})
+    zone.current?.scrollIntoView({block: 'center', behavior: 'instant'})
+  }
+  useLayoutEffect(() => {
+    if (zoneUnlocked) focusZone()
+  }, [zoneUnlocked])
   return <>
     <section className="hero"><div><p className="eyebrow"><i/> Game design portfolio</p><h1>Hi, I’m<br/><em>To Khanh Duy.</em></h1><h2>Game Designer &amp; Gameplay Programmer</h2><p>I build gameplay systems and interactive prototypes, with a focus on simulation, strategy, and game mechanics.</p><div className="actions"><Button href="#projects">View Projects</Button><Button secondary href="#contact">Contact</Button></div></div>
     <FeaturedGame p={city}/></section>
     <section id="projects"><div className="section-heading"><h2>Game Project</h2><span>Unity</span></div><div className="grid">{projects.slice(0,2).map(p=><Card key={p.slug} p={p}/>)}</div>
     <div className="section-heading second"><h2 id="research">3D &amp; Research</h2></div><div className="grid other">{projects.slice(2).map(p=><Card key={p.slug} p={p}/>)}</div></section>
 <div className="end-grid"><section id="about"><h2>About me</h2><p>My background is in game design at RMIT University Vietnam. I like working on the rules behind a game, from how a building finds its plot to how an army decides to retreat.</p></section><section id="contact"><h2>Contact</h2><p>Email me at {email}</p><a href={linkedin}>My LinkedIn profile <Arrow/></a><a href="https://blueskyvl123.itch.io/">My games on itch.io <Arrow/></a></section></div>
-    <div className="test-zone-entry"><a href="#test-zone"><Arrow/>Test Zone</a></div>
-    <section id="test-zone" aria-labelledby="thank-you" tabIndex={-1}>
+    <div className="test-zone-entry">
+      <button type="button" aria-controls="test-zone" aria-expanded={zoneUnlocked}
+        onClick={() => zoneUnlocked ? focusZone() : setZoneUnlocked(true)}><Arrow/>Test Zone</button>
+    </div>
+    <section ref={zone} id="test-zone" hidden={!zoneUnlocked} aria-labelledby="thank-you" tabIndex={-1}>
       <div><h2 id="thank-you">Thank you for reading my portfolio</h2>
-      <p><u>You can interact with the stars here</u></p></div>
+      <p><u>You can freely interact with the effects here</u></p></div>
     </section>
   </>
 }
